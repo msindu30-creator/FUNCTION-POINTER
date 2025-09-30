@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+// Function prototypes
+float add(float a, float b) { return a + b; }
+float sub(float a, float b) { return a - b; }
+float mul(float a, float b) { return a * b; }
+float divide(float a, float b) { return (b != 0) ? a / b : 0; }
+
+int main() {
+    float x, y, result;
+    int choice;
+
+    // Declare a function pointer
+    float (*op)(float, float);
+
+    printf("Enter two numbers: ");
+    scanf("%f %f", &x, &y);
+
+    printf("\nChoose operation:\n");
+    printf("1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    // Assign function pointer based on choice
+    switch (choice) {
+        case 1: op = add; break;
+        case 2: op = sub; break;
+        case 3: op = mul; break;
+        case 4: op = divide; break;
+        default: 
+            printf("Invalid choice!\n");
+            return 0;
+    }
+
+    // Call function via pointer
+    result = op(x, y);
+
+    printf("\nResult = %.2f\n", result);
+
+    return 0;
+}
